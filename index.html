@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Ular Kelompok RPL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <canvas id="bgCanvas"></canvas>
+
+    <div class="menu-container" id="menu-container">
+        <div class="menu-section start-section">
+            <button class="btn-start" id="startBtn">Mulai Game</button>
+        </div>
+
+        <div class="menu-section skin-section">
+            <h2 class="section-title">Pilih Skin Ular</h2>
+            <div class="skin-container">
+                <div class="skin-option skin-selected" style="background: linear-gradient(45deg, #32ff32, #00cc00);" data-skin="green" title="Ular Hijau"></div>
+                <div class="skin-option" style="background: linear-gradient(45deg, #3366ff, #0044cc);" data-skin="blue" title="Ular Biru"></div>
+                <div class="skin-option" style="background: linear-gradient(45deg, #ffcc00, #ff9900);" data-skin="gold" title="Ular Emas"></div>
+                <div class="skin-option" style="background: linear-gradient(45deg, #ff3333, #cc0000);" data-skin="red" title="Ular Merah"></div>
+            </div>
+        </div>
+
+        <div class="menu-section difficulty-section">
+            <h2 class="section-title">Pilih Tingkat Kesulitan</h2>
+            <div class="difficulty-container">
+                <button class="btn-difficulty btn-normal selected" data-difficulty="normal">Normal</button>
+                <button class="btn-difficulty btn-sulit" data-difficulty="sulit">Sulit</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <button id="back-to-menu">← Kembali ke Menu</button>
+        <h2></h2>
+        
+        <div id="container">
+            <div class="score-container">
+                <div class="score-item">
+                    <span class="score-label">SCORE</span>
+                    <span class="score-value" id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="score-label">HIGH</span>
+                    <span class="score-value" id="highScore">0</span>
+                </div>
+            </div>
+            <canvas id="game" width="400" height="400" tabindex="0"></canvas>
+            <div id="speedInfo">Speed: Normal</div>
+        </div>
+        
+        <div id="controls">
+            <div></div>
+            <button class="btn" id="upBtn">↑</button>
+            <div></div>
+            <button class="btn" id="leftBtn">←</button>
+            <button class="btn" id="downBtn">↓</button>
+            <button class="btn" id="rightBtn">→</button>
+        </div>
+        
+        <div id="gameOverScreen">
+            <h3>GAME OVER!</h3>
+            <div class="score-item" style="margin: 15px 0; font-size: 16px;">
+                <span class="score-label">SCORE</span>
+                <span class="score-value" id="finalScore">0</span>
+            </div>
+            <button class="btn" id="restartBtn">↻ MAIN LAGI</button>
+            <button class="btn btn-red" id="exitBtn">✖ KELUAR</button>
+        </div>
+        
+        <canvas id="particles" class="particles"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
